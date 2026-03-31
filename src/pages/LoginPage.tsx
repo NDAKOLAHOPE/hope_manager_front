@@ -1,7 +1,7 @@
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import Card from '../components/ui/Card';
 import Input from '../components/ui/Input';
@@ -67,6 +67,15 @@ export default function LoginPage() {
             {isSubmitting ? 'Signing in...' : 'Sign in'}
           </Button>
         </form>
+        <p className="mt-4 text-center text-sm text-zinc-500 dark:text-zinc-400">
+          Don&apos;t have an account?{' '}
+          <Link
+            to="/register"
+            className="text-purple-600 hover:underline dark:text-purple-400"
+          >
+            Create one
+          </Link>
+        </p>
       </Card>
     </main>
   );
